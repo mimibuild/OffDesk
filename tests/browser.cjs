@@ -18,7 +18,7 @@ const url=pathToFileURL(path.resolve(__dirname,'../index.html')).href
       if(process.env.SNAP_DIR)await page.screenshot({path:path.join(process.env.SNAP_DIR,width+'-'+name+'.png')})
     }
     await page.goto(url)
-    const name='OffDesk｜人不在工位'
+    const name='人不在工位'
     assert.equal(await page.title(),name)
     if(await page.isVisible('#departure')){
       assert.equal(await page.locator('#departure strong').textContent(),name)
