@@ -1,0 +1,4 @@
+interface:
+  display_name: "OffDesk 插画手记"
+  short_description: "Prepare hand-drawn scenes and two-panel comics for OffDesk."
+  default_prompt: "Use $offdesk-illustration to prepare an illustration brief for a journal entry."
