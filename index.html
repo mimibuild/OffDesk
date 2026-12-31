@@ -1,0 +1,102 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OffDesk · 人不在工位</title>
+<meta name="description" content="转动手绘地球，在城市之间翻阅旅行漫画。">
+<link rel="icon" href="assets/icon.svg">
+<style>
+#boot{position:fixed;inset:0;z-index:19;display:grid;place-content:center;justify-items:center;gap:12px;margin:0;text-align:center;background:#fffdf9;color:#284538;font:16px/1.6 sans-serif}
+#boot[hidden],#bootExtra[hidden]{display:none!important}
+#boot a{color:#236049;display:inline-block;padding:10px 16px;text-underline-offset:4px}
+</style>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="boot" role="status"><svg viewBox="0 0 56 66" width="48" height="56" aria-hidden="true" fill="none" stroke="#38362b" stroke-width="2.5" stroke-linecap="round"><path d="M21 20V5H35V20M16 56v5m24-5v5"/><rect x="9" y="18" rx="7" width="38" height="38" fill="#ed402a"/><path d="M19 27v20m9-20v20m9-20v20" stroke="#a92520"/></svg>
+<span id="bootHint">正在展开地图…</span><div id="bootExtra" hidden><a href="?retry=1" onclick="location.reload();return false">重新加载</a></div></div>
+<script>
+setTimeout(function(){
+ var boot=document.getElementById('boot');
+ if(!boot.hidden&&!document.getElementById('bootHint').textContent.startsWith('请检查')){
+  document.getElementById('bootHint').textContent='地图加载有点慢，再试一次吧。';
+  document.getElementById('bootExtra').hidden=false;
+  document.getElementById('departure').hidden=true;
+ }
+},7000);
+if(!Element.prototype.replaceChildren)Element.prototype.replaceChildren=function(){
+ this.textContent='';this.append.apply(this,arguments)
+};
+</script>
+<button id="departure" hidden aria-label="人不在工位，跳过开场"></button>
+<main id="map">
+<canvas id="planet" aria-label="出差地图。拖动或按方向键旋转地球，用滚轮缩放。触屏上可用双指缩放或平移。选择地名查看手记。"></canvas>
+<div id="pins"></div><div id="stage" hidden></div><div id="crossing" hidden></div>
+<section id="comicPage" hidden aria-label="手绘日记" aria-live="polite"></section>
+<header>
+<button id="journal" title="打开全年手记" aria-label="打开全年手记目录" aria-haspopup="dialog"><span class="head">
+<span id="badge"></span></span>
+<span><strong><span id="brand">人不在工位</span><span class="contentsHint" aria-hidden="true"><svg viewBox="0 0 26 25" stroke="#2c433a" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="1.55">
+<path d="M3.8 5.3Q4 3.1 6 3L21 2.4Q22.3 2.4 22.4 4L22.8 20Q23 21.4 21.6 21.6L6 22Q3.6 22 3.6 19.5Z" fill="#ffdf7c"/>
+<path d="M7 3.5L7.3 21.6M10.5 9.4l8-.4M10.5 13.2l6-.3M10.6 17l7.7-.3"/>
+<path d="M16.3 2.7L16.4 7L18.4 5.6L20 6.8L19.9 2.4Z" fill="#f57b4d" stroke-width="1.2"/></svg>目录</span></strong><small></small></span></button>
+<button id="north" aria-label="恢复全球视角" title="恢复全球视角"><svg viewBox="0 0 56 68"><text x="28" y="14" text-anchor="middle" font-family="Pen" font-size="20">N</text><g stroke="#27241f" stroke-width="1.6" stroke-linejoin="round"><path d="M28 18L34 36 51 41 34 46 28 64 23 46 5 41 23 36Z" fill="#fffef8"/><path d="M28 18L34 36 28 41 23 36Z" fill="#f66d48"/><path d="M5 41H51M28 41V64M23 46L28 41 34 46" fill="none"/></g></svg></button>
+</header>
+<div id="zoom"><button id="plus" aria-label="放大">+</button><button id="minus" aria-label="缩小">−</button></div>
+<footer><div class="strip"><button id="play"></button><div id="rail"></div><button id="surprise" title="随机打开一篇手记" aria-label="随机降落"><svg viewBox="0 0 48 48" fill="#ffdb70" stroke="#282821" stroke-width="1.65" stroke-linejoin="round"><path d="M4 14L23 4Q25 3 28 5L44 14V34L25 45 4 34Z" /><path d="M4 14L25 24 44 14 25 4Z" fill="#fff8dc"/><path d="M25 24V45L44 34V14Z" fill="#f7985b"/><g fill="#282821" stroke="none"><ellipse cx="24" cy="14" rx="3.5" ry="2"/><circle cx="10" cy="22" r="2.2"/><circle cx="15" cy="29" r="2.2"/><circle cx="20" cy="36" r="2.2"/><circle cx="31" cy="34" r="2.2"/><circle cx="38" cy="22" r="2.2"/></g></svg>随机降落</button></div><div id="caption" aria-live="polite"></div><section id="end" hidden><div id="homecoming" hidden>
+<svg viewBox="0 0 420 450" aria-hidden="true" fill="none" stroke="#403c34" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+ <linearGradient id="windowSky" x2="0" y2="1"><stop stop-color="#7ea3c4"/><stop offset=".61" stop-color="#c4dae5"/><stop offset="1" stop-color="#ffe0b9"/></linearGradient>
+ <linearGradient id="lampGlow" x2="0" y2="1"><stop stop-color="#ffdc86" stop-opacity=".48"/><stop offset="1" stop-color="#ffeab6" stop-opacity="0"/></linearGradient>
+ <clipPath id="homeView"><path d="M65 284V152C65 20 257 19 257 152V284Z"/></clipPath>
+</defs>
+<path d="M26 340V179C26 86 105 17 202 23S391 89 391 211V341Z" fill="#f6ead6" stroke="none"/>
+<g clip-path="url(#homeView)">
+<path fill="url(#windowSky)" stroke="none" d="M58 35H262V290H58Z"/>
+<path d="M109 110q-24 2-28 21h40q12-2 0-8h-15m112 25q-17-1-17 7h64v-14" fill="#f7f6ed" stroke="none" opacity=".82"/>
+<path d="M141 89q2 12 16 10-10 12-19 1-3-7 3-11Z" fill="#ffedab" stroke="#515362" stroke-width="1.2"/>
+<g class="duskStars" stroke="#fffdee"><path d="M108 127h6m-3-4v8m85-39h6m-3-4v8m25 24h4m-2-3v6M146 151h3m-1-2v4M92 158h3m-1-2v4"/></g>
+<path d="M49 211l31-18 19 13 19-20q15-12 35 0l27 14 49-33 49 22v108H38Z" fill="#8caca7" stroke="none"/>
+<g stroke="#526b70" stroke-width="1.45">
+ <path d="M57 205h35v-22h26v43h23v-32h50v32h26v-45h22v21h26v89H58Z" fill="#7693a4"/>
+ <path transform="translate(-21 3)" d="M88 283v-58h51v58m-56-58 30-23 31 23Z" fill="#fff1ce"/>
+ <path transform="translate(-21 3)" d="M83 225l30-23 31 23h-10l-21-15-20 15Z" fill="#cb7051"/>
+ <path d="M63 258q-5-13 5-14-4-14 9-12 9-3 12 9 16 0 6 16Z" fill="#53877a"/>
+</g>
+<path d="M101 194v6m8-6v5m-29 41v7m11-7v7m13-7v7m121-57v5m8-5v5" stroke="#ffdc89" stroke-width="4.5" stroke-linecap="butt"/>
+<path d="M70 153h192M161 50v239" stroke="#f9f4da" stroke-width="6"/>
+<path d="M70 150h192M158 50v239M164 50v239M70 156h192" stroke-width="1.3"/>
+</g>
+<path d="M65 284V152C65 20 257 19 257 152V284ZM57 282V152C57 8 265 9 265 152V284" />
+<path d="M48 282h227l1 9H48Z" fill="#ddb98c"/>
+<path d="M333 80V38m-5 44v-6q5-8 10 0v6" stroke-width="2.3"/>
+<path d="M310 103l-57 160h139l-36-160" fill="url(#lampGlow)" stroke="none"/>
+<circle cx="333" cy="104" r="9" fill="#fff2a6"/>
+<path d="M302 105q2-22 30-24 26 1 32 24Z" fill="#f7b24f"/>
+<path d="M310 99q3-7 9-9" stroke="#fff6ca" stroke-width="3"/>
+<path d="M26 329h365v12H26" fill="#e2c8aa" stroke="#9e7b5b" stroke-width="1.3"/>
+<path d="M26 341H391Q429 364 391 398C330 446 79 444 23 394Q-7 371 26 341" fill="#f5e2c4" stroke="none"/>
+<g stroke="#dbbb94" stroke-width="1.35"><path d="M21 360h52m269 0h53M30 386h50m230 1h76M66 408h52m187 0h44M50 343l-9 15m31 28-7 14m294-58 12 17m-21 29 9 9"/></g>
+<g transform="translate(370 310)">
+<path d="M-13 25q1-23-12-47m11 48q0-41 14-72M-8 23Q0 8 18-1" stroke="#457968" stroke-width="2.4"/>
+<path d="M-20-9q-17 4-21-24 23 0 21 24M-4-25q-16-17 10-36 9 26-10 36M-4 13Q0-9 23-4 17 15-4 13Z" stroke="#345549" fill="#76aa8a"/>
+<path d="M-30 25H7L1 55q-17 4-26 0Z" fill="#ce7350"/><path d="M-33 21H10v8h-43Z" fill="#e69568"/>
+</g>
+<path d="M276 143q49-5 98-1 24 1 24 26 1 24-24 25l-80 2q-8 11-24 14l7-16q-23-2-23-24t22-26Z" fill="#fffefa" stroke-width="2.2"/>
+<text x="327" y="176" fill="#302c28" stroke="none" font-size="21" style="font-family:var(--hand)" text-anchor="middle">我回来啦！</text>
+</svg></div>
+<div id="verse" aria-live="polite" aria-atomic="true"></div>
+<div class="endNav"><button id="prevLine" aria-label="上一段">‹</button><button id="pauseLine">暂停</button><button id="nextLine" aria-label="下一段">›</button><button id="returnMap">回到地球</button></div></section></footer>
+</main>
+<dialog id="drawer" aria-labelledby="title"><div class="noteHead"><h2 id="title"></h2><button id="close" aria-label="关闭手记">×</button></div><div id="content" tabindex="0" role="region" aria-labelledby="title"></div></dialog>
+<script src="lib/d3-array.min.js"></script>
+<script src="lib/d3-geo.min.js"></script>
+<script src="lib/topojson-client.min.js"></script>
+<script src="lib/land-110m.js"></script>
+<script src="lib/land-50m.js"></script>
+<script src="journal.js"></script>
+<script src="art.js"></script>
+<script src="data.js"></script><script src="scenes.js"></script>
+<script src="scenery.js"></script>
+<script src="journey.js"></script>
+<script src="comic.js"></script>
+<script src="paper.js"></script>
+<script defer src="main.js"></script>
+<dialog id="light"><button id="shut" aria-label="关闭大图">×</button><section id="full"></section><div><span aria-live="polite" id="mediaTitle"></span></div></dialog></body></html>
