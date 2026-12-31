@@ -36,7 +36,7 @@ const itinerary=projects, months=[...new Set(projects.map(t=>t.m))];
 const monthOf=t=>t.m,byMonth=m=>projects.filter(t=>t.m===m);
 const sequence=projects.map(t=>t.i),nextTrip=i=>sequence[i+1];
 const beats=Object.fromEntries(projects.map(t=>[t.key,[1750,0,6100]]));
-document.title=cfg.title+' · '+cfg.year;
+document.title=cfg.title;
 document.getElementById('brand').textContent=cfg.title;
 document.querySelector('#journal small').textContent=cfg.year+' · '+Object.keys(places).length+' 座城，'+projects.length+' 篇手记';
 document.getElementById('badge').innerHTML=icon(art.flight);

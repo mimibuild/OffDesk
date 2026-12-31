@@ -155,7 +155,7 @@ function carryOn(){
 function intro(){
  const opener=$('departure');
  if(reduce.matches||location.hash)return;
- opener.innerHTML=carryOn()+'<strong>OffDesk</strong><span>'+journalConfig.year+' · '+escapeText(journalConfig.title)+'</span><small>跳过开场 ›</small>';
+ opener.innerHTML=carryOn()+'<strong>'+escapeText(journalConfig.title)+'</strong><span>'+escapeText(document.querySelector('#journal small').textContent)+'</span><small>跳过开场 ›</small>';
  opener.hidden=false;$('map').inert=true;
  let timer;
  function finish(){
