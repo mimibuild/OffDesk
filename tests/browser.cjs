@@ -18,9 +18,17 @@ const url=pathToFileURL(path.resolve(__dirname,'../index.html')).href
       if(process.env.SNAP_DIR)await page.screenshot({path:path.join(process.env.SNAP_DIR,width+'-'+name+'.png')})
     }
     await page.goto(url)
-    if(await page.isVisible('#departure'))await click('#departure')
+    const name='OffDesk｜人不在工位'
+    assert.equal(await page.title(),name)
+    if(await page.isVisible('#departure')){
+      assert.equal(await page.locator('#departure strong').textContent(),name)
+      await click('#departure')
+    }
     await page.waitForSelector('#boot',{state:'hidden'})
     await page.waitForTimeout(width===1280?1200:220)
+    await page.evaluate(()=>document.fonts.ready)
+    assert.equal(await page.locator('#brand').textContent(),name)
+    assert(await page.locator('#brand').evaluate(el=>el.scrollWidth<=el.clientWidth))
     await snap('globe')
     assert.equal(await page.locator('.month').count(),5)
     assert.equal(await page.locator('.pin').count(),5)
@@ -46,6 +54,7 @@ const url=pathToFileURL(path.resolve(__dirname,'../index.html')).href
     await page.waitForSelector('.inkTitle:has-text("成都")')
     await click('#back')
     await click('#journal')
+    assert.equal(await page.locator('#drawer #title').textContent(),name)
     assert.equal(await page.locator('#content .entry').count(),7)
     await click('.endEntry')
     await click('#nextLine')
